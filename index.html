@@ -201,7 +201,6 @@ const muscles = [
   { day: 9, name: "Gluteus Medius", img: "images/gluteus-medius.jpg", o: "Gluteal surface of ilium, between posterior and anterior gluteal lines, just below the iliac crest", i: "Lateral aspect of greater trochanter", n: "Superior gluteal <b>L4, 5, S1</b>", a: "<i>All fibers:</i> Abduct the hip (coxal joint). <i>Anterior fibers:</i> Flex the hip (coxal joint). Medially rotate the hip (coxal joint). <i>Posterior fibers:</i> Extend the hip (coxal joint). Laterally rotate the hip (coxal joint)" },
   { day: 9, name: "Gluteus Minimus", img: "images/gluteus-minimus.jpg", o: "Gluteal surface of the ilium between the anterior and inferior gluteal lines", i: "Anterior aspect of greater trochanter", n: "Superior gluteal <b>L4, 5, S1</b>", a: "Abduct the hip (coxal joint). Medially rotate the hip (coxal joint). Flex the hip (coxal joint)" },
   { day: 9, name: "Tensor Fasciae Latae", sub: "TFL", img: "images/tensor-fasciae-latae.jpg", o: "Iliac crest, posterior to the ASIS", i: "Iliotibial tract", n: "Superior gluteal <b>L4, 5, S1</b>", a: "Flex the hip (coxal joint). Medially rotate the hip (coxal joint). Abduct the hip (coxal joint)" },
-  { day: 9, name: "Piriformis", img: "images/piriformis.jpg", o: "Anterior surface of sacrum", i: "Superior aspect of greater trochanter", n: "Sacral plexus L(5), <b>S1, 2</b>", a: "Laterally rotate the hip (coxal joint). Abduct the hip when the hip is flexed" },
   { day: 9, name: "Adductor Magnus", img: "images/adductor-magnus.jpg", o: "Ischial tuberosity and rami of pubis and ischium", i: "Medial lip of linea aspera and adductor tubercle", n: "Obturator <b>L2, 3, 4</b> and Sciatic <b>L4, 5, S1</b>", a: "Adduct the hip (coxal joint). Medially rotate the hip (coxal joint). Assist to flex the hip (coxal joint). <i>Posterior fibers:</i> Extend the hip (coxal joint)" },
   { day: 9, name: "Adductor Longus", img: "images/adductor-longus.jpg", o: "Pubic symphysis", i: "Medial lip of linea aspera", n: "Obturator <b>L2, 3, 4</b>", a: "Adduct the hip (coxal joint). Medially rotate the hip (coxal joint). Assist to flex the hip (coxal joint)" },
   { day: 9, name: "Adductor Brevis", img: "images/adductor-brevis.jpg", o: "Inferior ramus of pubis", i: "Pectineal line and medial lip of linea aspera", n: "Obturator <b>L2, 3, 4</b>", a: "Adduct the hip (coxal joint). Medially rotate the hip (coxal joint). Assist to flex the hip (coxal joint)" },
@@ -232,7 +231,13 @@ const muscles = [
   { day: 12, name: "Flexor Digiti Minimi Brevis of the Foot", img: "images/flexor-digiti-minimi-brevis-foot.jpg", o: "Base of fifth metatarsal", i: "Base of proximal phalanx of fifth toe", n: "Tibial <b>S1, 2</b>", a: "Flex the fifth toe (metatarsophalangeal joint)" },
   { day: 12, name: "Plantar Interossei", img: "images/plantar-interossei-foot.jpg", o: "Medial surfaces of 3rd-5th metatarsals", i: "Medial surfaces of proximal phalanges of 3rd-5th toes", n: "Tibial <b>S1, 2</b>", a: "Adduct 3rd-5th toes (metatarsophalangeal joints). Flex 3rd-5th toes (metatarsophalangeal joints)" },
   { day: 12, name: "Dorsal Interossei of the Foot", img: "images/dorsal-interossei-foot.jpg", o: "Adjacent surfaces of all metatarsals", i: "<i>First:</i> Medial surface of proximal phalanx of 2nd toe. <i>Second through fourth:</i> Lateral surfaces of proximal phalanges of 2nd-4th toes", n: "Tibial <b>S1, 2</b>", a: "Abduct 2nd-4th toes (metatarsophalangeal joints). Flex 2nd-4th toes (metatarsophalangeal joints)" },
-  { day: 12, name: "Lumbricals of the Foot", img: "images/lumbricals-foot.jpg", o: "Tendons of flexor digitorum longus", i: "Bases of proximal phalanges of 2nd-5th toes and extensor digitorum longus tendons (on dorsal surface of the toes)", n: "<i>First:</i> Tibial L4, <b>5</b>, S1. <i>Second through fourth:</i> Tibial L(4), (5), <b>S1, 2</b>", a: "Flex the proximal phalanges of the 2nd-5th toes at the metatarsophalangeal joints. Extend the middle and distal phalanges of the 2nd-5th toes at the interphalangeal joints" }
+  { day: 12, name: "Lumbricals of the Foot", img: "images/lumbricals-foot.jpg", o: "Tendons of flexor digitorum longus", i: "Bases of proximal phalanges of 2nd-5th toes and extensor digitorum longus tendons (on dorsal surface of the toes)", n: "<i>First:</i> Tibial L4, <b>5</b>, S1. <i>Second through fourth:</i> Tibial L(4), (5), <b>S1, 2</b>", a: "Flex the proximal phalanges of the 2nd-5th toes at the metatarsophalangeal joints. Extend the middle and distal phalanges of the 2nd-5th toes at the interphalangeal joints" },
+  { day: 13, name: "Piriformis", img: "images/piriformis.jpg", o: "Anterior surface of sacrum", i: "Superior aspect of greater trochanter", n: "Sacral plexus L(5), <b>S1, 2</b>", a: "Laterally rotate the hip (coxal joint). Abduct the hip when the hip is flexed" },
+  { day: 13, name: "Obturator Internus", img: "images/obturator-internus.jpg", o: "Obturator foramen, pelvic surface of hip bone, posterior obturator foramen", i: "Medial greater trochanter", n: "Superior gluteal", a: "Laterally rotate the thigh. Abduct the thigh" },
+  { day: 13, name: "Gemellus Superior", img: "images/superior-gemellus.jpg", o: "Ischial spine", i: "Medial greater trochanter", n: "Nerve to obturator internus / gemellus superior", a: "Laterally rotate the thigh" },
+  { day: 13, name: "Gemellus Inferior", img: "images/inferior-gemellus.jpg", o: "Ischial tuberosity", i: "Medial greater trochanter", n: "Nerve to quadratus femoris / gemellus inferior", a: "Laterally rotate the thigh" },
+  { day: 13, name: "Quadratus Femoris", img: "images/quadratus-femoris.jpg", o: "Ischial tuberosity", i: "Quadrate tubercle of the femur and linea quadrata", n: "Nerve to quadratus femoris / gemellus inferior", a: "Adduct the thigh. Laterally rotate the thigh" },
+  { day: 13, name: "Obturator Externus", img: "images/obturator-externus.jpg", o: "Obturator foramen / obturator membrane", i: "Trochanteric fossa of femur", n: "Posterior branch of obturator", a: "Adduct the thigh. Laterally rotate the thigh" }
 ];
 
 const $ = s => document.querySelector(s), app = $('#app'), hero = $('#hero');
@@ -246,10 +251,12 @@ const theme = store.get('oina_theme', null);
 if (theme) root.dataset.theme = theme;
 const isDark = () => (root.dataset.theme || (mq.matches ? 'dark' : 'light')) === 'dark';
 const PROPS = { o: 'Origin', i: 'Insertion', n: 'Nerve', a: 'Action' };
-const DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+const dayLabel = d => d === 13 ? 'Bonus' : 'Day ' + d;
 function normFilter(v) {
   if (v === 'removed') return 'removed';
   if (v === 'all') return DAYS.slice();
+  if (Array.isArray(v) && v.length === 12 && [1,2,3,4,5,6,7,8,9,10,11,12].every(d => v.includes(d))) return DAYS.slice();
   if (Array.isArray(v)) return DAYS.filter(d => v.includes(d));
   if (DAYS.includes(+v)) return [+v];
   return DAYS.slice();
@@ -288,7 +295,7 @@ function menuView() {
   app.innerHTML = `
     <section class="card">
       <p class="label">Study set · tap to select multiple days</p>
-      <div class="seg">${seg('1', 'Day 1')}${seg('2', 'Day 2')}${seg('3', 'Day 3')}${seg('4', 'Day 4')}${seg('5', 'Day 5')}${seg('6', 'Day 6')}${seg('7', 'Day 7')}${seg('8', 'Day 8')}${seg('9', 'Day 9')}${seg('10', 'Day 10')}${seg('11', 'Day 11')}${seg('12', 'Day 12')}${seg('all', 'All')}</div>
+      <div class="seg">${seg('1', 'Day 1')}${seg('2', 'Day 2')}${seg('3', 'Day 3')}${seg('4', 'Day 4')}${seg('5', 'Day 5')}${seg('6', 'Day 6')}${seg('7', 'Day 7')}${seg('8', 'Day 8')}${seg('9', 'Day 9')}${seg('10', 'Day 10')}${seg('11', 'Day 11')}${seg('12', 'Day 12')}${seg('13', 'Bonus')}${seg('all', 'All')}</div>
       <div class="seg" style="margin-top:.7rem">${seg('removed', '🚫 Removed (' + removed.length + ')', ' style="padding:.8rem .3rem;font-size:.85rem"')}<button data-act="azlist" style="padding:.8rem .3rem;font-size:.85rem">🔍 A–Z list</button></div>
       <p class="count">${n} muscle${n === 1 ? '' : 's'} selected${!n ? (f === 'removed' ? ' — no cards have been removed yet' : ' — select at least one day') : ''}</p>
     </section>
@@ -327,7 +334,7 @@ function listView() {
   all.forEach(m => {
     const L = m.name[0].toUpperCase();
     if (L !== letter) { letter = L; rows += `<div class="azl">${L}</div>`; }
-    rows += `<button class="azi" data-act="azopen" data-v="${m.name}"><span>${removed.includes(m.name) ? '🚫 ' : ''}${m.name}</span><small>Day ${m.day}</small></button>`;
+    rows += `<button class="azi" data-act="azopen" data-v="${m.name}"><span>${removed.includes(m.name) ? '🚫 ' : ''}${m.name}</span><small>${dayLabel(m.day)}</small></button>`;
   });
   app.innerHTML = `
     <div class="bar"><button class="back" data-act="menu">← Menu</button><span class="pill">${all.length} muscles · A–Z</span></div>
@@ -426,7 +433,8 @@ const GROUPS = [
   ['Abductor Hallucis', 'Flexor Hallucis Brevis', 'Adductor Hallucis'],
   ['Abductor Digiti Minimi of the Foot', 'Flexor Digiti Minimi Brevis of the Foot'],
   ['Flexor Digitorum Brevis', 'Extensor Digitorum Brevis', 'Lumbricals of the Foot'],
-  ['Dorsal Interossei of the Foot', 'Plantar Interossei', 'Lumbricals of the Foot']
+  ['Dorsal Interossei of the Foot', 'Plantar Interossei', 'Lumbricals of the Foot'],
+  ['Piriformis', 'Obturator Internus', 'Gemellus Superior', 'Gemellus Inferior', 'Quadratus Femoris', 'Obturator Externus']
 ];
 function similarNames(t) {
   // muscles sharing the most groups with t come first (random tie-break), then same day, then anything
@@ -521,10 +529,10 @@ function quizView() {
       <span class="pill">First try: ${S.score}/${S.total}${S.total ? ' · ' + pct + '%' : ''}${S.streak > 1 ? ' · 🔥' + S.streak : ''}</span></div>
     ${fin ? `<div class="prog" role="progressbar" aria-valuemin="1" aria-valuemax="${S.qlen}" aria-valuenow="${S.qn}"><i style="width:${S.qn / S.qlen * 100}%"></i></div>` : ''}
     <p class="count" style="margin:0">${fin ? `Question ${S.qn} of ${S.qlen}` : `Question ${S.qn} · Endless Mode`}</p>
-    ${q.type === 'label' ? `<section class="card q lab"><div class="qq"><p>Which <b>muscle</b> is highlighted?</p>${q.m.img ? `<img class="lq" src="${q.m.img}" alt="Muscle diagram" onerror="imgFail(this)">` : '<p class="noimg">No image for this muscle</p>'}<span class="tag">Day ${q.day}</span></div></section>` : `<section class="card q${S.qpop ? ' pop' : ''}" data-act="qflip" role="button" tabindex="0" aria-label="${S.qflip ? 'Back to question' : 'Show flash card'}">
+    ${q.type === 'label' ? `<section class="card q lab"><div class="qq"><p>Which <b>muscle</b> is highlighted?</p>${q.m.img ? `<img class="lq" src="${q.m.img}" alt="Muscle diagram" onerror="imgFail(this)">` : '<p class="noimg">No image for this muscle</p>'}<span class="tag">${dayLabel(q.day)}</span></div></section>` : `<section class="card q${S.qpop ? ' pop' : ''}" data-act="qflip" role="button" tabindex="0" aria-label="${S.qflip ? 'Back to question' : 'Show flash card'}">
       ${S.qflip
         ? `<div class="back-face">${detail(q.m, true)}</div><span class="qnote ret">Click to return to question</span>`
-        : `<div class="qq"><p>What is the <b>${q.prop}</b> of the:</p><h2>${q.muscle}?${alias(q.m)}</h2><span class="qnote">Click for Flash Card</span><span class="tag">Day ${q.day}</span></div>`}
+        : `<div class="qq"><p>What is the <b>${q.prop}</b> of the:</p><h2>${q.muscle}?${alias(q.m)}</h2><span class="qnote">Click for Flash Card</span><span class="tag">${dayLabel(q.day)}</span></div>`}
     </section>`}
     <div class="opts">${q.opts.map((o, i) => { const cov = hard && !q.solved && !q.revealed.includes(i); return `<button class="opt${state(i)}${cov ? ' cov' : ''}" data-act="answer" data-v="${i}"${q.solved ? ' disabled style="opacity:1"' : ''}><kbd>${i + 1}</kbd><span>${cov ? 'Tap to reveal' : mark(i) + o}</span></button>`; }).join('')}</div>
     <p class="msg ${q.solved ? 'ok' : 'no'}" aria-live="polite">${q.solved ? 'SD silently nods in approval' : q.wrong.length ? 'SD scoffs in disgust' : ''}</p>
