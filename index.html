@@ -246,8 +246,11 @@ const muscles = [
   { day: 13, name: "Obturator Externus", img: "images/obturator-externus.jpg", o: "Obturator foramen / obturator membrane", i: "Trochanteric fossa of femur", n: "Posterior branch of obturator", a: "Adduct the thigh. Laterally rotate the thigh" }
 ];
 
-const PRACTICAL = ["Rectus Abdominis","External Oblique","Internal Oblique","Transverse Abdominis","Quadratus Lumborum","External Intercostals","Internal Intercostals","Diaphragm","Psoas Major","Iliacus","Gluteus Maximus","Gluteus Medius","Piriformis","Obturator Internus","Gemellus Superior","Gemellus Inferior","Quadratus Femoris","Tensor Fasciae Latae","Sartorius","Rectus Femoris","Vastus Medialis","Vastus Lateralis","Vastus Intermedius","Pectineus","Adductor Longus","Adductor Magnus","Gracilis","Semitendinosus","Semimembranosus","Biceps Femoris","Tibialis Anterior","Extensor Hallucis Longus","Extensor Digitorum Longus","Peroneus Longus","Peroneus Brevis","Gastrocnemius","Soleus","Plantaris","Popliteus","Flexor Digitorum Longus","Tibialis Posterior","Flexor Hallucis Longus","Extensor Digitorum Brevis","Abductor Hallucis","Flexor Hallucis Brevis","Abductor Digiti Minimi of the Foot","Flexor Digiti Minimi Brevis of the Foot","Flexor Digitorum Brevis","Lumbricals of the Foot","Dorsal Interossei of the Foot"];
+const PRACTICAL = ["Rectus Abdominis", "External Oblique", "Internal Oblique", "Transverse Abdominis", "Quadratus Lumborum", "External Intercostals", "Internal Intercostals", "Diaphragm", "Psoas Major", "Iliacus", "Sartorius", "Gluteus Maximus", "Gluteus Medius", "Tensor Fasciae Latae", "Piriformis", "Obturator Internus", "Gemellus Superior", "Gemellus Inferior", "Quadratus Femoris", "Rectus Femoris", "Vastus Medialis", "Vastus Lateralis", "Vastus Intermedius", "Pectineus", "Adductor Longus", "Adductor Magnus", "Gracilis", "Biceps Femoris", "Semitendinosus", "Semimembranosus", "Tibialis Anterior", "Extensor Hallucis Longus", "Extensor Digitorum Longus", "Peroneus Longus", "Peroneus Brevis", "Gastrocnemius", "Soleus", "Plantaris", "Popliteus", "Flexor Digitorum Longus", "Tibialis Posterior", "Flexor Hallucis Longus", "Extensor Digitorum Brevis", "Abductor Hallucis", "Flexor Hallucis Brevis", "Abductor Digiti Minimi of the Foot", "Flexor Digiti Minimi Brevis of the Foot", "Flexor Digitorum Brevis", "Lumbricals of the Foot", "Dorsal Interossei of the Foot"];
 const practicalDeck = () => muscles.filter(m => PRACTICAL.includes(m.name));
+const practicalActive = () => practicalDeck().filter(m => !removed.includes(m.name));
+const practicalRemoved = () => practicalDeck().filter(m => removed.includes(m.name));
+const tagFor = q => dayLabel(q.day);
 const $ = s => document.querySelector(s), app = $('#app'), hero = $('#hero');
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -260,13 +263,10 @@ if (theme) root.dataset.theme = theme;
 const isDark = () => (root.dataset.theme || (mq.matches ? 'dark' : 'light')) === 'dark';
 const PROPS = { o: 'Origin', i: 'Insertion', n: 'Nerve', a: 'Action' };
 const DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
-const dayLabel = d => d === 13 ? 'Bonus' : 'Day ' + d;
+const dayLabel = d => d === 13 ? 'Deep Hip Rotators' : 'Day ' + d;
 function normFilter(v) {
   if (v === 'removed') return 'removed';
-  if (v === 'all') return DAYS.slice();
-  if (Array.isArray(v) && v.length === 12 && [1,2,3,4,5,6,7,8,9,10,11,12].every(d => v.includes(d))) return DAYS.slice();
-  if (Array.isArray(v)) return DAYS.filter(d => v.includes(d));
-  if (DAYS.includes(+v)) return [+v];
+  if (Array.isArray(v)) { const a = DAYS.filter(d => v.includes(d)); return a.length ? a : DAYS.slice(); }
   return DAYS.slice();
 }
 const S = { mode: 'menu', filter: normFilter(store.get('oina_filter', 'all')), qlen: store.get('oina_qlen', 10), deck: [], i: 0, flip: false, score: 0, total: 0, streak: 0, q: null, bag: [], qn: 0, done: false, qflip: false, qpop: false, maxStreak: 0, qprop: store.get('oina_qprop', 'all'), pool: 'normal' };
@@ -304,7 +304,7 @@ function menuView() {
   app.innerHTML = `
     <section class="card">
       <p class="label">Study set · tap to select multiple days</p>
-      <div class="seg">${seg('1', 'Day 1')}${seg('2', 'Day 2')}${seg('3', 'Day 3')}${seg('4', 'Day 4')}${seg('5', 'Day 5')}${seg('6', 'Day 6')}${seg('7', 'Day 7')}${seg('8', 'Day 8')}${seg('9', 'Day 9')}${seg('10', 'Day 10')}${seg('11', 'Day 11')}${seg('12', 'Day 12')}${seg('13', 'Bonus')}${seg('all', 'All')}</div>
+      <div class="seg">${DAYS.map(d => seg(d, d === 13 ? 'Bonus' : 'Day ' + d)).join('')}${seg('all', 'All')}</div>
       <div class="seg" style="margin-top:.7rem">${seg('removed', '🚫 Removed (' + removed.length + ')', ' style="padding:.8rem .3rem;font-size:.85rem"')}<button data-act="azlist" style="padding:.8rem .3rem;font-size:.85rem">🔍 A–Z list</button></div>
       <p class="count">${n} muscle${n === 1 ? '' : 's'} selected${!n ? (f === 'removed' ? ' — no cards have been removed yet' : ' — select at least one day') : ''}</p>
     </section>
@@ -356,13 +356,19 @@ function practicalView() {
   const qn = all.filter(m => qrem || !removed.includes(m.name)).length, qdis = qn ? '' : ' disabled';
   const qc = (v, l, x = '') => `<button data-act="qlen" data-v="${v}"${x} class="${S.qlen === v ? 'on' : ''}" aria-pressed="${S.qlen === v}">${l}</button>`;
   const qp = (v, l) => `<button data-act="qprop" data-v="${v}" style="font-size:.72rem;padding:.6rem .1rem" class="${S.qprop === v ? 'on' : ''}" aria-pressed="${S.qprop === v}">${l}</button>`;
-  let day = null, rows = '';
-  all.forEach(m => {
+  let rows = '';
+  const gone = practicalRemoved();
+  let day = null;
+  all.filter(m => !removed.includes(m.name)).forEach(m => {
     if (m.day !== day) { day = m.day; rows += `<div class="azl">${dayLabel(day)}</div>`; }
-    rows += `<button class="azi" data-act="popen" data-v="${m.name}"><span>${removed.includes(m.name) ? '🚫 ' : ''}${m.name}</span></button>`;
+    rows += `<button class="azi" data-act="popen" data-v="${m.name}"><span>${m.name}</span></button>`;
   });
+  if (gone.length) {
+    rows += `<div class="azl">🚫 Removed (${gone.length})</div>`;
+    gone.forEach(m => { rows += `<button class="azi" data-act="popenr" data-v="${m.name}"><span>🚫 ${m.name}</span><small>tap to restore</small></button>`; });
+  }
   app.innerHTML = `
-    <div class="bar"><button class="back" data-act="menu">← Menu</button><span class="pill">${all.length} muscles</span></div>
+    <div class="bar"><button class="back" data-act="menu">← Menu</button><span class="pill">${all.length - gone.length} muscles</span></div>
     <p class="count" style="margin:0;font-size:.78rem">Muscles that are visible on practical models<br><i>*Not including muscles that were on the first practical!!*</i></p>
     <button class="big blue" data-act="pstart">📚 Flashcards</button>
     <div class="azlist" role="list">${rows}</div>
@@ -570,10 +576,10 @@ function quizView() {
       <span class="pill">First try: ${S.score}/${S.total}${S.total ? ' · ' + pct + '%' : ''}${S.streak > 1 ? ' · 🔥' + S.streak : ''}</span></div>
     ${fin ? `<div class="prog" role="progressbar" aria-valuemin="1" aria-valuemax="${S.qlen}" aria-valuenow="${S.qn}"><i style="width:${S.qn / S.qlen * 100}%"></i></div>` : ''}
     <p class="count" style="margin:0">${fin ? `Question ${S.qn} of ${S.qlen}` : `Question ${S.qn} · Endless Mode`}</p>
-    ${q.type === 'label' ? `<section class="card q lab"><div class="qq"><p>Which <b>muscle</b> is highlighted?</p>${q.m.img ? `<img class="lq" src="${q.m.img}" alt="Muscle diagram" onerror="imgFail(this)">` : '<p class="noimg">No image for this muscle</p>'}<span class="tag">${dayLabel(q.day)}</span></div></section>` : `<section class="card q${S.qpop ? ' pop' : ''}" data-act="qflip" role="button" tabindex="0" aria-label="${S.qflip ? 'Back to question' : 'Show flash card'}">
+    ${q.type === 'label' ? `<section class="card q lab"><div class="qq"><p>Which <b>muscle</b> is highlighted?</p>${q.m.img ? `<img class="lq" src="${q.m.img}" alt="Muscle diagram" onerror="imgFail(this)">` : '<p class="noimg">No image for this muscle</p>'}<span class="tag">${tagFor(q)}</span></div></section>` : `<section class="card q${S.qpop ? ' pop' : ''}" data-act="qflip" role="button" tabindex="0" aria-label="${S.qflip ? 'Back to question' : 'Show flash card'}">
       ${S.qflip
         ? `<div class="back-face">${detail(q.m, true)}</div><span class="qnote ret">Click to return to question</span>`
-        : `<div class="qq"><p>What is the <b>${q.prop}</b> of the:</p><h2>${q.muscle}?${alias(q.m)}</h2><span class="qnote">Click for Flash Card</span><span class="tag">${dayLabel(q.day)}</span></div>`}
+        : `<div class="qq"><p>What is the <b>${q.prop}</b> of the:</p><h2>${q.muscle}?${alias(q.m)}</h2><span class="qnote">Click for Flash Card</span><span class="tag">${tagFor(q)}</span></div>`}
     </section>`}
     <div class="opts">${q.opts.map((o, i) => { const cov = hard && !q.solved && !q.revealed.includes(i); return `<button class="opt${state(i)}${cov ? ' cov' : ''}" data-act="answer" data-v="${i}"${q.solved ? ' disabled style="opacity:1"' : ''}><kbd>${i + 1}</kbd><span>${cov ? 'Tap to reveal' : mark(i) + o}</span></button>`; }).join('')}</div>
     <p class="msg ${q.solved ? 'ok' : 'no'}" aria-live="polite">${q.solved ? 'SD silently nods in approval' : q.wrong.length ? 'SD scoffs in disgust' : ''}</p>
@@ -603,12 +609,17 @@ const act = {
   menu: () => { S.browse = false; S.mode = 'menu'; render(); scrollTo(0, 0); },
   note: () => { S.mode = 'note'; S.browse = false; render(); scrollTo(0, 0); },
   practical: () => { S.mode = 'practical'; S.browse = false; render(); scrollTo(0, 0); },
-  popen: v => {
-    S.deck = practicalDeck();
+  popenr: v => {
+    S.deck = practicalRemoved();
     S.i = Math.max(0, S.deck.findIndex(m => m.name === v));
     S.browse = true; S.from = 'practical'; S.flip = false; S.mode = 'cards'; render(); scrollTo(0, 0);
   },
-  pstart: () => act.popen(practicalDeck()[0].name),
+  popen: v => {
+    S.deck = practicalActive();
+    S.i = Math.max(0, S.deck.findIndex(m => m.name === v));
+    S.browse = true; S.from = 'practical'; S.flip = false; S.mode = 'cards'; render(); scrollTo(0, 0);
+  },
+  pstart: () => { const d = practicalActive(); if (!d.length) return toast('No cards left — restore some first'); act.popen(d[0].name); },
   azlist: () => { S.mode = 'list'; S.browse = false; render(); scrollTo(0, 0); },
   azopen: v => {
     S.deck = muscles.slice().sort((a, b) => a.name.localeCompare(b.name));
@@ -628,9 +639,9 @@ const act = {
     if (!m) return;
     if (!removed.includes(m.name)) removed.push(m.name);
     store.set('oina_removed', removed);
-    if (!S.browse) { S.deck.splice(S.i, 1); S.i = Math.min(S.i, Math.max(0, S.deck.length - 1)); }
+    if (!S.browse || S.from === 'practical') { S.deck.splice(S.i, 1); S.i = Math.min(S.i, Math.max(0, S.deck.length - 1)); }
     S.flip = false;
-    toast('Sent to removed pile 🚫'); render();
+    toast('Sent to removed pile 🚫'); (S.browse && S.from === 'practical' && !S.deck.length) ? act.practical() : render();
   },
   restoreAll: () => {
     if (!removed.length) return;
@@ -642,9 +653,9 @@ const act = {
     if (!m) return;
     removed = removed.filter(n => n !== m.name);
     store.set('oina_removed', removed);
-    if (!S.browse) { S.deck.splice(S.i, 1); S.i = Math.min(S.i, Math.max(0, S.deck.length - 1)); }
+    if (!S.browse || S.from === 'practical') { S.deck.splice(S.i, 1); S.i = Math.min(S.i, Math.max(0, S.deck.length - 1)); }
     S.flip = false;
-    toast('Restored ↩'); render();
+    toast('Restored ↩'); (S.browse && S.from === 'practical' && !S.deck.length) ? act.practical() : render();
   },
   label: v => { S.pool = v === 'p' ? 'practical' : 'normal'; S.qtype = 'label'; S.mode = 'quiz'; S.score = S.total = S.streak = 0; S.bag = []; S.q = null; S.qn = 0; S.done = false; S.maxStreak = 0; newQ(); render(); },
   quiz: v => { S.pool = v === 'p' ? 'practical' : 'normal'; S.qtype = 'practice'; S.mode = 'quiz'; S.score = S.total = S.streak = 0; S.bag = []; S.q = null; S.qn = 0; S.done = false; S.maxStreak = 0; newQ(); render(); },
